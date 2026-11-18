@@ -20,6 +20,9 @@ public:
     float getScale() const;
     void setScale (float);
 
+    /** Changes the view's height at base size (e.g. when a panel opens), keeping the scale. */
+    void setBaseHeight (int);
+
     /** Adds 100% ... 175% items, ticking the current one. */
     void addWindowSizeMenu (juce::PopupMenu&);
 
@@ -29,7 +32,10 @@ private:
     juce::SharedResourcePointer<LuckyLookAndFeel> lookAndFeel;
     juce::SharedResourcePointer<Settings> settings;
     juce::Component* view = nullptr;
-    const int baseWidth, baseHeight;
+    void applyLimits();
+
+    const int baseWidth;
+    int baseHeight;
     bool sizeRestored = false;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (ScaledEditor)

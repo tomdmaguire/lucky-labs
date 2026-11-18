@@ -12,12 +12,27 @@ void ScaledEditor::setView (juce::Component& content)
     addAndMakeVisible (content);
 
     setResizable (true, true);
+    applyLimits();
+    setScale (juce::jlimit (minScale, maxScale, settings->getUiScale()));
+    sizeRestored = true;
+}
+
+void ScaledEditor::applyLimits()
+{
+    getConstrainer()->setFixedAspectRatio (0.0);
     setResizeLimits (juce::roundToInt (static_cast<float> (baseWidth) * minScale), juce::roundToInt (static_cast<float> (baseHeight) * minScale),
                      juce::roundToInt (static_cast<float> (baseWidth) * maxScale), juce::roundToInt (static_cast<float> (baseHeight) * maxScale));
     getConstrainer()->setFixedAspectRatio (static_cast<double> (baseWidth) / baseHeight);
+}
 
-    setScale (juce::jlimit (minScale, maxScale, settings->getUiScale()));
-    sizeRestored = true;
+void ScaledEditor::setBaseHeight (int height)
+{
+    if (height == baseHeight)
+        return;
+    const auto scale = getScale();
+    baseHeight = height;
+    applyLimits();
+    setScale (scale);
 }
 
 float ScaledEditor::getScale() const
