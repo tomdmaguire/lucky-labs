@@ -4,7 +4,8 @@ namespace lucky
 {
 
 /** A small circled "i" that explains the thing next to it in its tooltip, shown as soon as the mouse is over it
-    (through the editor's TooltipWindow, which shows other tooltips after its usual delay). */
+    (through the editor's TooltipWindow, which shows other tooltips after its usual delay), or in the InfoBar of a
+    plugin that has one instead. */
 class InfoDot final : public juce::Component,
                       public juce::SettableTooltipClient
 {

@@ -5,7 +5,7 @@
   vendor:             Lucky Labs
   version:            0.1.0
   name:               Lucky Labs UI
-  description:        The shared look of the Lucky plugins: palette, fonts, logo, knob, switch, settings and window scaling.
+  description:        The shared look of the Lucky plugins: palette, fonts, logo, knob, switch, info bar, settings and window scaling.
   license:            AGPLv3
   minimumCppStandard: 20
 
@@ -30,6 +30,7 @@
 #include "ui/SmallSwitch.h"
 #include "ui/ToggleNotice.h"
 #include "ui/InfoDot.h"
+#include "ui/InfoBar.h"
 #include "ui/LabelTabs.h"
 #include "ui/Knob.h"
 #include "ui/Icons.h"
