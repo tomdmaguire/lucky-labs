@@ -69,6 +69,10 @@ Lessons that apply to every Lucky plugin, gathered from Lucky Reverb, Lucky Comp
 - **Mistake:** Lucky Compressor's first build toggled Bypass with Space and took keyboard focus on open, so Space stopped reaching the DAW's transport.
 - **Rule:** never bind Space (or other transport keys) in a plug-in. Use letters or arrows for the plug-in's own shortcuts and pass every other key to the host.
 
+## Letter shortcuts aren't safe in a plug-in
+- **Mistake:** Lucky Compressor played its test snare on S, but Ableton Live solos the track on S even while the plug-in window has focus, so one key did two things.
+- **Rule:** don't rely on letter shortcuts in a plug-in, because hosts claim them. Make every action a visible button. Only add a key if it's checked in the main hosts not to clash, and never show it as the only way to do something.
+
 ## Visuals are part of the product
 - **Mistake:** Lucky Compressor's waveforms were drawn as one-pixel columns: correct, but stepped, shimmering while scrolling and heavier than the prototype.
 - **Rule:** draw curves as smoothed paths with anti-aliasing, keep scrolling bins anchored so they don't shimmer, and compare against the prototype or sibling at the real window size before calling a view done.
