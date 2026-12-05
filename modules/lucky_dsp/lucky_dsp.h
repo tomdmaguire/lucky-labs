@@ -9,7 +9,8 @@
   license:            AGPLv3
   minimumCppStandard: 20
 
-  dependencies:       juce_core
+  dependencies:       juce_core, juce_audio_basics
+  OSXFrameworks:      AudioToolbox
 
  END_JUCE_MODULE_DECLARATION
 *******************************************************************************/
@@ -18,5 +19,7 @@
 #define LUCKY_DSP_H_INCLUDED
 
 #include <juce_core/juce_core.h>
+#include <juce_audio_basics/juce_audio_basics.h>
 
 #include "dsp/KWeighting.h"
+#include "dsp/Resampler.h"
