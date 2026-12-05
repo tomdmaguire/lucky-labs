@@ -60,11 +60,18 @@ public:
         layout.createLayout (line, 100000.0f);
         if (layout.getWidth() > area.getWidth())
         {
-            // Too long for one line: fit it with an ellipsis instead of wrapping.
+            // Too long for one line: keep the bold name whole and fit the description with an ellipsis.
+            auto descriptionArea = area.toNearestInt();
+            if (name.isNotEmpty())
+            {
+                const auto nameWidth = juce::GlyphArrangement::getStringWidthInt (nameFont, name + "  ");
+                g.setFont (nameFont);
+                g.setColour (theme::text);
+                g.drawText (name, descriptionArea.removeFromLeft (nameWidth), juce::Justification::centredLeft, false);
+            }
             g.setFont (bodyFont);
             g.setColour (theme::textDim);
-            g.drawFittedText ((name.isNotEmpty() ? name + "  " : juce::String()) + description, area.toNearestInt(),
-                              juce::Justification::centredLeft, 1, 0.85f);
+            g.drawFittedText (description, descriptionArea, juce::Justification::centredLeft, 1, 0.85f);
             return;
         }
         layout.draw (g, area.withSizeKeepingCentre (area.getWidth(), layout.getHeight()).withX (area.getX()));
