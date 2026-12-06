@@ -80,3 +80,7 @@ Lessons that apply to every Lucky plugin, gathered from Lucky Reverb, Lucky Comp
 ## Read the licence before measuring someone else's product
 - **Why:** many licences forbid using a product's output as the basis for a competing product, or extracting data from it automatically, so measuring first and reading later can leave you with work you can't use.
 - **Rule:** before measuring, benchmarking or modelling any third-party product to inform a Lucky plugin, read its licence for clauses on output, benchmarking, automated extraction and competing products. If they restrict it, use published specs, research or our own designs instead. Never commit third-party measurement data.
+
+## A click test must look across the change
+- **Mistake:** Lucky Reference's tests for clicks on loading, seeking and pressing play measured the largest step inside the audio after the change. The click was the jump from the last sample before it to the first sample after, so all three tests passed with the clicks still there.
+- **Rule:** join the audio from before and after the change and measure the step across the join, and see the test fail on the old code before trusting it.
