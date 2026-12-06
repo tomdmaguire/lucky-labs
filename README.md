@@ -6,8 +6,8 @@ Shared code, conventions and lessons for the Lucky plugins: [Lucky Reverb](https
 
 | | |
 |---|---|
-| `modules/lucky_ui` | JUCE module: the palette and label font (`theme`), number formatting (`format`), `LuckyLookAndFeel` with Barlow, `Settings` (per-plugin settings file), `Knob`, `SmallSwitch`, `ToggleNotice` (the panel shown while a key-toggled state such as bypass is on, with a button to turn it off), `KeyHintButton` (a clickable [key] LABEL hint), `InfoDot` (a circled i with an explaining tooltip), `LabelTabs` (MIX | BLEND style tabs in place of a knob label), the ripple logo (`ripple::paint`), the ••• menu icon, keycap shortcut hints and `ScaledEditor` (fixed-size view scaled to the window, Window size menu, remembered scale). |
-| `modules/lucky_dsp` | JUCE module: `KWeighting` (BS.1770). |
+| `modules/lucky_ui` | JUCE module: the palette and label font (`theme`), number formatting (`format`), `LuckyLookAndFeel` with Barlow, `Settings` (per-plugin settings file), `Knob`, `SmallSwitch`, `ToggleNotice` (the panel shown while a key-toggled state such as bypass is on, with a button to turn it off), `KeyHintButton` (a clickable [key] LABEL hint), `InfoDot` (a circled i with an explaining tooltip), `InfoBar` (hover help along the bottom of the window, Ableton Info View style), `LabelTabs` (MIX | BLEND style tabs in place of a knob label), the ripple logo (`ripple::paint`), the ••• menu icon, keycap shortcut hints and `ScaledEditor` (fixed-size view scaled to the window, Window size menu, remembered scale). |
+| `modules/lucky_dsp` | JUCE module: `KWeighting` (BS.1770) and `resampleStereo` (delay-free, band-limited, via AudioToolbox). |
 | `cmake/LuckyLabs.cmake` | Adds both modules and the `LuckyLabsFonts` binary data. |
 | `Resources/Fonts` | Barlow (SIL OFL). |
 | `docs/conventions.md` | How a Lucky plugin looks and behaves. |
